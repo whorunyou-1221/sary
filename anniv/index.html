@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#cbade4">
+<title>For My Favorite Person ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+
+:root {
+  --lav: #8e58bd;
+  --lilac: #ab7ece;
+  --bg: #cbade4;
+  --deep: #482366;
+  --ink: #2e1b3d;
+  --pink: #df9bc5;
+  --paper: #fffafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .25;
+  z-index: -1;
+  background-image: radial-gradient(#9d72c4 .7px, transparent .7px);
+  background-size: 13px 13px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.script {
+  font-family: 'Caveat', cursive;
+}
+
+.serif {
+  font-family: 'Playfair Display', serif;
+}
+
+/* HERO SECTION */
+
+.hero {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 50px 20px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    #dfccf2 0,
+    #cbade4 42%,
+    #b28cd4 100%
+  );
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px dashed #a881cb;
+  border-radius: 28px;
+  pointer-events: none;
+}
+
+.hero-inner {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  width: 100%;
+}
+
+.eyebrow {
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  font-size: .7rem;
+  color: #6b418f;
+}
+
+.hero h1 {
+  font: 600 clamp(2.8rem, 7vw, 5rem) 'Caveat', cursive;
+  color: var(--deep);
+  margin: 8px 0 0;
+}
+
+.hero-sub {
+  font: italic 1.05rem 'Playfair Display', serif;
+  color: #52306e;
+  margin: 5px 0 28px;
+}
+
+/* ENVELOPE */
+
+.envelope-wrap {
+  width: min(390px, 84vw);
+  height: 255px;
+  margin: 0 auto 20px;
+  position: relative;
+  perspective: 1000px;
+  filter: drop-shadow(0 18px 18px #48236633);
+}
+
+.envelope {
+  position: absolute;
+  inset: 35px 0 0;
+  height: 210px;
+  background: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+}
+
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: #b993db;
+  border-radius: 8px;
+}
+
+.env-letter {
+  position: absolute;
+  left: 8%;
+  width: 84%;
+  height: 175px;
+  top: 20px;
+  background: #fffdfb;
+  padding: 22px 12px;
+  text-align: center;
+  transition: transform 1s cubic-bezier(.2,.75,.2,1);
+  z-index: 2;
+  box-shadow: 0 2px 9px #48236622;
+}
+
+.env-letter span {
+  font: bold 1.7rem 'Caveat';
+  color: #6a3d94;
+}
+
+.env-letter small {
+  display: block;
+  font: .7rem 'DM Sans';
+  color: #7d6394;
+  margin-top: 5px;
+}
+
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(145deg, #c7a3e6, #a170cc);
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 8px 8px;
+}
+
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  z-index: 4;
+  background: linear-gradient(155deg, #b992dc, #9663c4);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform .85s ease;
+  backface-visibility: hidden;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #a879d1, #683894);
+  color: white;
+  font-size: 27px;
+  box-shadow: 0 3px 9px #48236666;
+  transition: opacity .3s;
+}
+
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .env-letter {
+  transform: translateY(-125px);
+  transition-delay: .3s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.open-hint {
+  font-size: .68rem;
+  letter-spacing: .18em;
+  color: #482366;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+.open-btn {
+  border: 1px solid #a881cb;
+  background: #fffbfe;
+  border-radius: 99px;
+  padding: 11px 22px;
+  color: var(--deep);
+  margin-top: 14px;
+  font-weight: 600;
+  transition: .2s;
+}
+
+.open-btn:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+/* FLOATING DECORATIONS */
+
+.float {
+  position: absolute;
+  color: #9469ba;
+  opacity: .8;
+  animation: drift 6s ease-in-out infinite;
+  font-size: 25px;
+}
+
+.f1 { left: 12%; top: 20%; }
+.f2 { right: 13%; top: 27%; animation-delay: 1s; }
+.f3 { left: 18%; bottom: 16%; animation-delay: 2s; }
+.f4 { right: 17%; bottom: 18%; animation-delay: 3s; }
+
+@keyframes drift {
+  50% {
+    transform: translateY(-18px) rotate(12deg);
+  }
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 82px 20px;
+  position: relative;
+}
+
+.section-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.section-kicker {
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  font-size: .68rem;
+  color: #522d73;
+  font-weight: 700;
+  text-align: center;
+}
+
+.section-title {
+  text-align: center;
+  font: 600 clamp(2.5rem, 6vw, 4rem) 'Caveat';
+  color: var(--deep);
+  margin: 4px 0 12px;
+}
+
+.section-intro {
+  text-align: center;
+  color: #472b5e;
+  max-width: 580px;
+  margin: 0 auto 34px;
+  line-height: 1.7;
+  font-size: .92rem;
+  font-weight: 500;
+}
+
+/* SCRAPBOOK */
+
+.scrap {
+  background: linear-gradient(135deg, #b994db, #ccb0e4 55%, #b28fd1);
+}
+
+.tape {
+  position: absolute;
+  width: 88px;
+  height: 25px;
+  background: #b592d4aa;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.sticker {
+  display: inline-block;
+  background: #fff7e9;
+  border: 1px dashed #b58db0;
+  border-radius: 50px;
+  padding: 9px 15px;
+  font: 1.25rem 'Caveat';
+  color: #724691;
+  transform: rotate(-4deg);
+}
+
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  align-items: center;
+  margin: 36px auto;
+  max-width: 900px;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 43px;
+  box-shadow: 0 8px 18px #48236622;
+  transform: rotate(var(--r));
+  position: relative;
+  transition: .25s;
+  cursor: pointer;
+  border: 1px solid #ddd;
+}
+
+.polaroid:hover {
+  transform: rotate(0) translateY(-7px);
+  z-index: 2;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  background: linear-gradient(135deg, #e8d7f5, #f5d7ed);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #835da8;
+  text-align: center;
+  padding: 12px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo .placeholder {
+  font: 1.2rem 'Caveat';
+}
+
+.polaroid p {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  text-align: center;
+  margin: 0;
+  font: 1.35rem 'Caveat';
+  color: #5d347f;
+}
+
+.upload-row {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.soft-btn {
+  background: #fff;
+  border: 1px solid #a881cb;
+  color: #5d347f;
+  border-radius: 30px;
+  padding: 10px 16px;
+  font-size: .8rem;
+  box-shadow: 0 4px 10px #48236615;
+  font-weight: 600;
+}
+
+.soft-btn:hover {
+  background: #fdf8ff;
+}
+
+.hidden-input {
+  display: none;
+}
+
+/* LOVE LETTER */
+
+.letter-section {
+  background: #c2a1df;
+}
+
+.letter-paper {
+  max-width: 760px;
+  margin: 34px auto 0;
+  background: var(--paper);
+  padding: clamp(25px, 6vw, 58px);
+  position: relative;
+  box-shadow: 0 12px 30px #48236622;
+  transform: rotate(-.4deg);
+  border: 1px solid #d4bef0;
+}
+
+.letter-paper:before,
+.letter-paper:after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 13px;
+  background: linear-gradient(135deg, transparent 8px, #fffdfb 0) 0 0 / 18px 18px repeat-x;
+  top: -8px;
+}
+
+.letter-paper:after {
+  top: auto;
+  bottom: -8px;
+  transform: rotate(180deg);
+}
+
+.letter-paper h3 {
+  font: 2rem 'Caveat';
+  color: #6a3d94;
+  margin: 0 0 18px;
+}
+
+.letter-paper p {
+  line-height: 1.95;
+  color: #4a3459;
+  font: 1rem 'Playfair Display', serif;
+}
+
+.sign {
+  font: 1.8rem 'Caveat';
+  color: #6a3d94;
+  text-align: right;
+  margin-top: 28px;
+}
+
+/* MEMORIES */
+
+.memories {
+  background: #caa6e8;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.memory {
+  background: #bc96dc;
+  border: 1px solid #ceafe6;
+  padding: 22px;
+  border-radius: 4px;
+  min-height: 145px;
+  position: relative;
+  box-shadow: 3px 5px 0 #a881cb;
+}
+
+.memory:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.memory:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.memory .num {
+  font: 1.5rem 'Caveat';
+  color: #482366;
+  font-weight: 700;
+}
+
+.memory h3 {
+  font: 1.5rem 'Caveat';
+  margin: 5px 0;
+  color: #381a52;
+}
+
+.memory p {
+  font-size: .84rem;
+  line-height: 1.65;
+  color: #3d2452;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* REASONS WHY I LOVE YOU */
+
+.reasons {
+  background: linear-gradient(160deg, #be95df, #e0bfe6);
+}
+
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+  margin: 35px auto;
+  max-width: 900px;
+}
+
+.reason {
+  min-height: 130px;
+  border: 1px solid #c9a3e6;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 8px;
+  color: #6a3d94;
+  box-shadow: 0 5px 14px #48236618;
+  transition: .25s;
+}
+
+.reason:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.reason .heart {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.reason .revealed {
+  display: none;
+  font: 1.1rem 'Caveat';
+  color: #522d73;
+  line-height: 1.25;
+}
+
+.reason.show .prompt {
+  display: none;
+}
+
+.reason.show .revealed {
+  display: block;
+}
+
+/* VOICE MESSAGE */
+
+.voice {
+  background: #caa6e8;
+}
+
+.voice-card {
+  max-width: 700px;
+  margin: 35px auto;
+  background: linear-gradient(135deg, #d8bced, #fff);
+  padding: clamp(22px, 5vw, 38px);
+  border-radius: 22px;
+  border: 1px solid #c9a3e6;
+  box-shadow: 0 12px 30px #48236622;
+  text-align: center;
+}
+
+.voice-icon {
+  font-size: 2.5rem;
+}
+
+.voice-card h3 {
+  font: 2rem 'Caveat';
+  color: #5d347f;
+  margin: 5px;
+}
+
+.voice-card p {
+  font-size: .86rem;
+  color: #472b5e;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.audio-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.audio-controls button {
+  border: 0;
+  background: #7a46a6;
+  color: white;
+  border-radius: 30px;
+  padding: 11px 17px;
+  font-weight: 600;
+}
+
+.audio-controls button.secondary {
+  background: #fff;
+  color: #7a46a6;
+  border: 1px solid #b592d4;
+}
+
+audio {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.record-status {
+  font-size: .78rem;
+  color: #522d73;
+  min-height: 22px;
+  font-weight: 600;
+}
+
+/* FINAL SURPRISE */
+
+.final {
+  min-height: 75vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: radial-gradient(
+    ellipse at center,
+    #ebd5f5 0,
+    #cbade4 60%,
+    #a879d1 100%
+  );
+  overflow: hidden;
+}
+
+.final-inner {
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+.final h2 {
+  font: 600 clamp(3rem, 8vw, 5.7rem) 'Caveat';
+  color: #482366;
+  margin: 10px 0;
+}
+
+.final p {
+  font: italic 1.05rem 'Playfair Display';
+  line-height: 1.9;
+  color: #472b5e;
+  font-weight: 500;
+}
+
+.big-heart {
+  font-size: 3.5rem;
+  border: 0;
+  background: transparent;
+  animation: pulse 1.6s infinite;
+}
+
+.surprise {
+  display: none;
+  font: 1.8rem 'Caveat';
+  color: #5d347f;
+  margin-top: 14px;
+}
+
+.surprise.show {
+  display: block;
+  animation: appear .7s ease;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.15); }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* FOOTER AND MUSIC BUTTON */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #472b5e;
+  font: 1.25rem 'Caveat';
+  background: #b992dc;
+  font-weight: 700;
+}
+
+.music-pill {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  border: 1px solid #a881cb;
+  background: rgba(255,255,255,0.95);
+  color: #5d347f;
+  border-radius: 99px;
+  padding: 10px 14px;
+  box-shadow: 0 5px 18px #48236622;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+/* PHOTO LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: #2e1b3ddc;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  padding: 20px;
+}
+
+.lightbox.open {
+  display: grid;
+}
+
+.lightbox img {
+  max-width: min(90vw, 800px);
+  max-height: 80vh;
+  object-fit: contain;
+  border: 12px solid white;
+  box-shadow: 0 15px 50px #48236644;
+}
+
+.lightbox button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: white;
+  border: 0;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  color: #5d347f;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 700px) {
+  section {
+    padding: 65px 17px;
+  }
+
+  .polaroids {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .polaroid:last-child {
+    grid-column: 1 / -1;
+    width: 70%;
+    justify-self: center;
+  }
+
+  .reason-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .memory-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hero:after {
+    inset: 10px;
+  }
+
+  .envelope-wrap {
+    height: 230px;
+  }
+
+  .envelope {
+    height: 190px;
+  }
+
+  .env-letter {
+    height: 155px;
+  }
+
+  .env-letter span {
+    font-size: 1.45rem;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <span class="float f1">♡</span>
+  <span class="float f2">✧</span>
+  <span class="float f3">✿</span>
+  <span class="float f4">♡</span>
+
+  <div class="hero-inner">
+    <div class="eyebrow">my gift for you</div>
+    <h1>hello, my love! ♡</h1>
+    <p class="hero-sub">I made something special for you...</p>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0">
+        <div class="env-back"></div>
+        <div class="env-letter">
+          <span>To my favorite person</span>
+          <small>there are a thousand things I want to tell you...</small>
+        </div>
+        <div class="env-flap"></div>
+        <div class="env-front"></div>
+        <div class="seal">♡</div>
+      </div>
+    </div>
+
+    <div class="open-hint">✦ CLICK THE ENVELOPE TO OPEN ✦</div>
+    <button class="open-btn" id="openBtn">Open your letter ♡</button>
+  </div>
+</header>
+
+<main id="scrapbook">
+
+<section class="scrap" id="story">
+ <div class="section-inner">
+  <div class="section-kicker">every picture holds a little piece of us</div>
+  <h2 class="section-title">Our Little Love Story</h2>
+  <p class="section-intro">
+    A tiny collection of moments that mean the world to me.
+  </p>
+
+  <div class="polaroids">
+   <div class="polaroid" style="--r:-4deg" onclick="showLightbox('pic1.jfif')">
+    <div class="tape"></div>
+    <div class="photo"><img src="pic1.jfif" alt="Our first favorite memory"></div>
+    <p>the beginning of us ♡, we're everything started</p>
+   </div>
+
+   <div class="polaroid" style="--r:3deg" onclick="showLightbox('pic2.jfif')">
+    <div class="photo"><img src="pic2.jfif" alt="A day I wish to relive"></div>
+    <p>my happy place, playing with you makes me felt your presence even more</p>
+   </div>
+
+   <div class="polaroid" style="--r:-2deg" onclick="showLightbox('pic3.png')">
+    <div class="photo"><img src="pic3.png" alt="My favorite smile"></div>
+    <p>every memories i could keep make me felt alive</p>
+   </div>
+  </div>
+
+  <div class="upload-row">
+   <label class="soft-btn" for="photoUpload">＋ Add our photos</label>
+   <input class="hidden-input" id="photoUpload" type="file" accept="image/*" multiple>
+   <p class="sticker">MY FAVORITE PERSON IN THE WHOLE WORLD ♡</p>
+  </div>
+ </div>
+</section>
+
+<section class="letter-section" id="letter">
+ <div class="section-inner">
+  <div class="section-kicker">a few words from my heart</div>
+  <h2 class="section-title">A Letter Just for You</h2>
+
+  <div class="letter-paper">
+   <h3>dear, my love... ♡</h3>
+   <p>Happy anniversary, my love.</p>
+
+   <p>
+    Hii, love lovee ko, my baby, my wifeyy. Ang bilis hano mahal, na parang kaka 1ts anniversary 
+    lang natin and with every challenges that we face we didn't back down to face it, instead we fought 
+    for it together, and we made it through. You know how much i do love you right mahal ko, mas mamahalin at aalagaan pa kita.
+    dumating man ang araw na hindi natin maintindihan ang isa't isa, lagi mong tatandaan na mahal na mahal kita.
+    My love for you doesn't have a limit to go with, it's as wide as your eyes could see, the bird could fly and the sunlight could reach.
+   </p>
+
+   <p>
+   I just want to remind you how thankful I am to have you in my life.
+   You bring so much happiness into my days, even in the simplest ways.
+   Your presence makes ordinary moments feel special, and every memory
+   we create becomes something I want to keep close to my heart.
+   </p>
+
+   <p>
+   Thank you for your love, patience, understanding, and for being yourself.
+   I appreciate the little things you do more than words can explain.
+   I know we may not have everything figured out, and we won't always
+   have perfect days, but I hope we continue choosing each other,
+   listening to each other, and growing together.
+   </p>
+
+   <p>
+   I am excited for all the memories we have yet to make: more laughs,
+   random adventures, quiet moments, silly conversations, and beautiful days.
+   Wherever life takes us, I hope we never stop making each other feel loved
+   and appreciated.
+   </p>
+
+   <p>
+   Thank you for being you. I would choose you in all the little moments,
+   over and over again. Let's create more memories together and live a good life together, 
+   soonest we'll be together mahal.
+   </p>
+
+   <div class="sign">Forever yours,<br>Your Love Kindang ♡</div>
+  </div>
+ </div>
+</section>
+
+<section class="memories" id="memories">
+ <div class="section-inner">
+  <div class="section-kicker">the moments I keep replaying</div>
+  <h2 class="section-title">Little Moments, Big Memories</h2>
+  <p class="section-intro">
+    Some memories may look small to the world, but they mean everything to me.
+  </p>
+
+  <div class="memory-grid">
+   <article class="memory">
+    <div class="num">01 / the beginning</div>
+    <h3>Our first memories</h3>
+    <p>I'll always be grateful for the moment our story began.
+    From how every hi started, that those hii makes it the start of our love story.
+    I didn't know then how special you would become to me.
+    my yerin, my miss ma'am, and my kaii.
+    </p>
+   </article>
+
+   <article class="memory">
+    <div class="num">02 / little adventures</div>
+    <h3>Our favorite quality time</h3>
+    <p> There's a lot of thing i wanted to do with you mahal, something that could explore us.
+        It doesn't matter what will do for it only matters to have you.
+        Playing, sending reels, and everything we've done specialy the most amazing part.
+        I hope we'll continue creating these beautiful moments together.
+        And soon enough i'll always take you on a date, everywhere.The things i always wanted is to be with you.
+        Being with you is what makes the day worth remembering.</p>
+   </article>
+
+   <article class="memory">
+    <div class="num">03 / silly us</div>
+    <h3>Remember every silly moments we had</h3>
+    <p>The random laughs, inside jokes, and silly things only we understand.
+    I wouldn't trade them. Those memories i could keep forever.</p>
+   </article>
+
+   <article class="memory">
+    <div class="num">04 / always</div>
+    <h3>More to come</h3>
+    <p>There are still so many places to see soon, more places to travel, memories to make, stories to tell,
+    and the world still waiting for us to meet.</p>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="reasons" id="reasons">
+ <div class="section-inner">
+  <div class="section-kicker">open a heart, discover a reason</div>
+  <h2 class="section-title">100 Little Reasons Why I Love You</h2>
+  <p class="section-intro">
+    Tap each heart for a little reminder. Here are 12 to start.
+  </p>
+  <div class="reason-grid" id="reasonGrid"></div>
+ </div>
+</section>
+
+<section class="voice" id="voice">
+ <div class="section-inner">
+  <div class="section-kicker">a little piece of my voice, just for you</div>
+  <h2 class="section-title">A Voice Note From Me ♡</h2>
+  <p class="section-intro">
+    A message you can listen to whenever you miss me.
+    Upload a voice memo or choose one of our preset messages.
+  </p>
+
+
+  <div class="voice-card">
+   <div class="voice-icon">🎙️💜</div>
+   <h3>Press play, my love</h3>
+   <p>
+    Listen to our special voice messages below or upload a new one.
+   </p>
+
+   <div class="preset-audio-row" style="margin: 15px 0; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+    <button class="soft-btn" onclick="playPresetAudio('music1.m4a', 'Playing Voice Message 1 ♡')">🎵 Play Voice Message 1</button>
+    <button class="soft-btn" onclick="playPresetAudio('music2.m4a', 'Playing Voice Message 2 ♡')">🎵 Play Voice Message 2</button>
+   </div>
+
+   <div class="audio-controls">
+    <label class="soft-btn" for="audioUpload">＋ Upload voice message</label>
+    <input class="hidden-input" id="audioUpload" type="file" accept="audio/*">
+   </div>
+
+   <div class="record-status" id="recordStatus">
+    Select a voice message above or upload one. ♡
+   </div>
+   <audio id="voicePlayer" controls hidden></audio>
+  </div>
+ </div>
+</section>
+
+<section class="final" id="final">
+ <div class="final-inner">
+  <div class="section-kicker">to my today, tomorrow, and always</div>
+  <h2>Happy Anniversary,<br>My Love! ♡</h2>
+  <p>
+   Thank you for being part of my life. No matter how many days,
+   months, or years pass, I will always be grateful that I get to
+   share this journey with you. Here's to more memories, more laughter,
+   more adventures, and more years of loving each other.
+  </p>
+
+  <button class="big-heart" id="surpriseBtn">💜</button>
+  <div class="surprise" id="surprise">
+   I LOVE YOU, ALWAYS AND FOREVER. ♡<br>
+   <small>You're my favorite chapter.</small>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>made with all my love, just for you ♡</footer>
+
+<button class="music-pill" id="musicBtn">♫ Play music</button>
+<audio id="musicPlayer" src="music.mp3" loop></audio>
+
+<div class="lightbox" id="lightbox">
+ <button id="closeLightbox">×</button>
+ <img id="lightboxImg" alt="Enlarged memory photo">
+</div>
+
+<script>
+// ==========================================
+// 1. INTERACTIVE ENVELOPE
+// ==========================================
+
+const envelope = document.getElementById('envelope');
+
+function openLetter() {
+    if (envelope.classList.contains('open')) return;
+
+    envelope.classList.add('open');
+
+    document.getElementById('openBtn').textContent =
+        'Your letter is open ♡';
+
+    setTimeout(() => {
+        document.getElementById('story').scrollIntoView({
+            behavior: 'smooth'
+        });
+    }, 1050);
+}
+
+envelope.addEventListener('click', openLetter);
+
+envelope.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLetter();
+    }
+});
+
+document.getElementById('openBtn')
+    .addEventListener('click', openLetter);
+
+
+// ==========================================
+// 2. PHOTO UPLOAD AND PHOTO VIEWER
+// ==========================================
+
+const photoUpload = document.getElementById('photoUpload');
+
+photoUpload.addEventListener('change', e => {
+
+    const files = [...e.target.files];
+
+    if (!files.length) return;
+
+    const slots = [
+        ...document.querySelectorAll('.polaroid')
+    ];
+
+    files.forEach((file, i) => {
+
+        const url = URL.createObjectURL(file);
+
+        let card;
+
+        if (i < slots.length) {
+
+            card = slots[i];
+
+        } else {
+
+            card = document.createElement('div');
+
+            card.className = 'polaroid';
+
+            card.style.setProperty(
+                '--r',
+                (Math.random() * 6 - 3) + 'deg'
+            );
+
+            card.innerHTML = `
+                <div class="photo"></div>
+                <p>a memory with you ♡</p>
+            `;
+
+            document.querySelector('.polaroids')
+                .appendChild(card);
+        }
+
+        const photo = card.querySelector('.photo');
+
+        photo.innerHTML = '';
+
+        const img = document.createElement('img');
+
+        img.src = url;
+        img.alt = 'Our memory';
+
+        photo.appendChild(img);
+
+        card.onclick = () => showLightbox(url);
+
+    });
+
+});
+
+
+// PHOTO LIGHTBOX
+
+function showLightbox(url) {
+
+    document.getElementById('lightboxImg').src = url;
+
+    document.getElementById('lightbox')
+        .classList.add('open');
+}
+
+document.getElementById('closeLightbox').onclick = () => {
+
+    document.getElementById('lightbox')
+        .classList.remove('open');
+
+};
+
+document.getElementById('lightbox').onclick = e => {
+
+    if (e.target.id === 'lightbox') {
+        e.currentTarget.classList.remove('open');
+    }
+
+};
+
+
+// ==========================================
+// 3. REASONS WHY I LOVE YOU
+// ==========================================
+
+const reasons = [
+
+    "Your smile makes my day better.",
+    "You make ordinary moments special.",
+    "I love the way you laugh.",
+    "You make me feel appreciated.",
+    "Your kindness inspires me.",
+    "You listen to me.",
+    "You make me feel at home.",
+    "I can be myself around you.",
+    "Your little habits make me smile.",
+    "You make hard days softer.",
+    "I love making memories with you.",
+    "I'd choose you again."
+
+];
+
+const reasonGrid = document.getElementById('reasonGrid');
+
+reasons.forEach((reason, i) => {
+
+    const button = document.createElement('button');
+
+    button.className = 'reason';
+
+    button.innerHTML = `
+        <span class="heart">♡</span>
+
+        <span class="prompt">
+            tap to open
+            <br>
+            <small>${String(i + 1).padStart(2, '0')}</small>
+        </span>
+
+        <span class="revealed"></span>
+    `;
+
+    button.querySelector('.revealed').textContent = reason;
+
+    button.addEventListener('click', () => {
+
+        button.classList.toggle('show');
+
+    });
+
+    reasonGrid.appendChild(button);
+
+});
+
+
+// ==========================================
+// 4. VOICE MESSAGE UPLOAD & PRESETS
+// ==========================================
+
+const audioUpload = document.getElementById('audioUpload');
+
+const voicePlayer = document.getElementById('voicePlayer');
+
+const recordStatus = document.getElementById('recordStatus');
+
+function playPresetAudio(src, statusText) {
+    voicePlayer.src = src;
+    voicePlayer.hidden = false;
+    voicePlayer.play().then(() => {
+        recordStatus.textContent = statusText;
+    }).catch(err => {
+        console.log('Playback error:', err);
+        recordStatus.textContent = 'Press play on the audio player below. ♡';
+    });
+}
+
+audioUpload.addEventListener('change', e => {
+
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    voicePlayer.src = URL.createObjectURL(file);
+
+    voicePlayer.hidden = false;
+
+    recordStatus.textContent =
+        'Your voice message is ready. Press play when you like. ♡';
+
+});
+
+
+// ==========================================
+// 6. FINAL ANNIVERSARY SURPRISE
+// ==========================================
+
+document.getElementById('surpriseBtn')
+    .addEventListener('click', () => {
+
+        document.getElementById('surprise')
+            .classList.toggle('show');
+
+    });
+
+
+// ==========================================
+// 7. BACKGROUND MUSIC
+// ==========================================
+
+const musicBtn = document.getElementById('musicBtn');
+
+const musicPlayer = document.getElementById('musicPlayer');
+
+musicBtn.addEventListener('click', () => {
+
+    if (musicPlayer.paused) {
+
+        musicPlayer.play().then(() => {
+
+            musicBtn.textContent = '♫ Pause music';
+
+        }).catch(err => {
+
+            console.log('Playback error:', err);
+
+        });
+
+    } else {
+
+        musicPlayer.pause();
+
+        musicBtn.textContent = '♫ Play music';
+
+    }
+
+});
+</script>
+</body>
+</html>
